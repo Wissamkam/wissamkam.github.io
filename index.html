@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<title>Wissam Kamrach, Data Engineer / Data Analyst</title>
+<meta name="description" content="Alternant BI / Data à la Société Générale. Data Engineer / Data Analyst : SQL, Power BI, Databricks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--fond:#101a5c;--fond2:#0a1145;--texte:#eef1ff;--doux:#b4bcf0;--jaune:#ffd23f;--eau:#4ef0d8;--corail:#ff7a90;--trait:#ffffff24;
+--titre:"Bricolage Grotesque",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fond2);color:var(--texte);font:400 1.0625rem/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:hidden}
+.cadre{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+a{color:var(--eau);text-underline-offset:.2em}
+a:focus-visible,button:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}
+h1,h2,h3{font-family:var(--titre);line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(2rem,5vw,3.6rem);font-weight:800;letter-spacing:-.02em;margin-bottom:2.5rem}
+h3{font-size:1.5rem;font-weight:600}
+header.barre{position:absolute;inset:0 0 auto;z-index:3;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;padding-block:1.25rem;margin-inline:auto}
+header.barre strong{font-family:var(--titre);font-size:1.15rem}
+nav{display:flex;gap:1.25rem}nav a{color:var(--texte);text-decoration:none}nav a:hover{color:var(--jaune)}
+
+.hero{position:relative;min-height:max(100svh,720px);background:radial-gradient(90% 80% at 70% 40%,#2b3fd1 0%,var(--fond) 45%,var(--fond2) 100%);overflow:hidden}
+#scene{position:absolute;inset:0 0 5rem 42%;touch-action:pan-y;cursor:grab}
+#scene:active{cursor:grabbing}
+#scene canvas{display:block}
+.texte{position:relative;z-index:2;pointer-events:none;min-height:inherit;display:flex;flex-direction:column;justify-content:center;padding-block:6rem 9rem}
+.texte>*{max-width:min(30rem,100%)}.texte a{pointer-events:auto}
+h1{font-size:clamp(2.8rem,6vw,5.2rem);font-weight:800;letter-spacing:-.03em}
+.texte p{margin-top:1.5rem;color:var(--doux);font-size:1.2rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.bouton{display:inline-block;padding:.8rem 1.3rem;border:2px solid var(--texte);border-radius:99px;font-weight:600;color:var(--texte);text-decoration:none}
+.bouton.plein{background:var(--jaune);border-color:var(--jaune);color:var(--fond2)}
+.bouton:hover{border-color:var(--eau)}
+.console{position:absolute;z-index:2;right:max(1.25rem,(100% - 1180px)/2);bottom:1.25rem;width:min(34rem,100% - 2.5rem)}
+.choix{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem}
+.choix button{font:600 .95rem "Source Sans 3",sans-serif;color:var(--texte);background:#ffffff14;border:1px solid var(--trait);border-radius:99px;padding:.35rem .85rem;cursor:pointer}
+.choix button[aria-pressed=true]{background:var(--jaune);border-color:var(--jaune);color:var(--fond2)}
+#detail{background:#0a1145cc;backdrop-filter:blur(10px);border:1px solid var(--trait);border-radius:14px;padding:1rem 1.2rem;min-height:6.5rem}
+
+section.bloc{padding-block:6rem}
+.projets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.5rem;perspective:1200px}
+.projet{--c:var(--eau);position:relative;background:linear-gradient(160deg,#ffffff1c,#ffffff08);border:1px solid var(--trait);border-radius:20px;padding:1.75rem;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s;overflow:hidden}
+.projet:nth-child(3n+2){--c:var(--jaune)}.projet:nth-child(3n){--c:var(--corail)}
+.projet::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(22rem circle at var(--mx,50%) var(--my,-40%),#ffffff24,transparent 60%)}
+.projet h3{color:var(--c);transform:translateZ(40px)}
+.projet .ou{color:var(--doux);margin:.4rem 0 1rem}
+.projet ul{padding-left:1.1rem}.projet li+li{margin-top:.4rem}
+.technos{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin-top:1.25rem}
+.projet .technos{padding:0;transform:translateZ(25px)}
+.projet .technos li{margin:0;border:1px solid var(--c);border-radius:99px;padding:.1rem .7rem;font-size:.9rem}
+.ruban{overflow:hidden;background:var(--jaune);color:var(--fond2);transform:rotate(-2deg) scale(1.03);padding-block:.8rem;font:800 1.6rem var(--titre);white-space:nowrap}
+.ruban div{display:inline-block;animation:defile 28s linear infinite}
+.ruban span{margin-right:2.5rem}
+@keyframes defile{to{transform:translateX(-50%)}}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+dl dt{font-weight:600;margin-top:1.25rem;color:var(--eau)}dl dd{color:var(--doux);max-width:60ch}
+.contact{background:radial-gradient(80% 120% at 50% 110%,#2b3fd1,var(--fond2) 70%);padding-block:6rem}
+.contact p{max-width:52ch;margin-bottom:.5rem;color:var(--doux)}
+
+@media (max-width:900px){
+  .hero{min-height:0;display:flex;flex-direction:column}
+  .texte{min-height:0;padding-block:7.5rem 1rem}
+  #scene{position:relative;inset:auto;height:440px;order:1}
+  .console{order:2}
+  .console{position:relative;right:auto;bottom:auto;margin:0 auto 2rem}
+  .duo{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<script>
+if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark";
+const rechargement=performance.getEntriesByType("navigation")[0]?.type==="reload";
+const rejoue=location.search.includes("intro");
+if((rejoue||!sessionStorage.getItem("vu")&&!location.hash)&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  sessionStorage.setItem("vu","1");
+  if(rejoue||rechargement){history.scrollRestoration="manual";history.replaceState(null,"",location.pathname+location.search)}
+  const ph='<img class="o-photo" src="photo.jpg" alt="">',lo='<img class="o-logo" src="logo.svg" alt="">';
+    const pos=[[0,-1],[.87,-.5],[.87,.5],[0,1],[-.87,.5],[-.87,-.5]];
+  const dedans='<div class="o-modele"><svg viewBox="-200 -200 400 400">'+pos.map(([x,y])=>'<path pathLength="1" d="M0 0L'+x*150+' '+y*150+'"/>').join("")+'</svg>'
+      +["Power BI","SQL","Python","SSAS","Databricks","IA"].map((n,i)=>'<b style="--x:'+pos[i][0]+';--y:'+pos[i][1]+';--n:'+i+'">'+(n==="IA"&&document.documentElement.lang==="en"?"AI":n)+'</b>').join("")+ph+lo+'</div>';
+  document.write('<div id="ouverture" data-d="2900" aria-hidden="true"><i></i>'+dedans+'</div>');
+}
+</script>
+
+<header class="barre cadre">
+  <strong class="marque"><img src="logo.svg" alt="" width="44" height="44">Wissam Kamrach</strong>
+  <nav><a href="#moi">À propos</a><a href="#projets">Projets</a><a href="#demo">Démo</a><a href="#outils">Outils</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a><button type="button" id="theme" aria-pressed="false">Sombre</button><a class="langue" href="en.html" lang="en">EN</a></nav>
+</header>
+
+<main>
+<div class="hero">
+  <div id="scene" aria-hidden="true"></div>
+  <div class="texte cadre">
+    <img class="portrait" src="photo.jpg" alt="Photo de Wissam Kamrach" width="132" height="132">
+    <h1>Je construis des données qu’on peut croire.</h1>
+    <p><strong>Salut, moi c’est Wissam.</strong> Data Engineer / Data Analyst, en alternance dans l’équipe Risque de crédit de la Société Générale.</p>
+    <div class="actions">
+      <a class="bouton plein" href="CV_Wissam_KAMRACH.pdf" download>Télécharger mon CV</a>
+      <a class="bouton" href="#projets">Voir mes projets</a>
+    </div>
+  </div>
+  <div class="console">
+    <div class="choix" role="group" aria-label="Choisir une dimension"><button type="button" aria-pressed="false">Modélisation</button><button type="button" aria-pressed="false">Power BI</button><button type="button" aria-pressed="false">SQL</button><button type="button" aria-pressed="false">Qualité</button><button type="button" aria-pressed="false">Python</button><button type="button" aria-pressed="false">Équipe</button></div>
+    <p id="detail" aria-live="polite"></p>
+  </div>
+</div>
+
+<section class="bloc cadre" id="moi">
+  <h2>Qui je suis</h2>
+  <div class="moi">
+    <p class="intro">Je m’appelle Wissam, je suis Data Engineer / Data Analyst. Je travaille sur la donnée de bout en bout, du modèle jusqu’au dashboard. Je développe aussi des solutions IA.</p>
+    <div>
+      <p>Depuis septembre 2025, je suis en alternance à la Société Générale, dans l’équipe Risque de crédit. J’y modélise des données, je développe des dashboards Power BI et je teste la qualité des données, avec une équipe répartie entre Paris et Bangalore.</p>
+      <p>En parallèle, je termine mon diplôme d’ingénieur à l’EILCO, spécialité Data Science et IA. Avant cela, j’ai fait un stage de Data Analyst chez DataValue Consulting, à Casablanca.</p>
+      <p>Je parle français et anglais (C1), que j’utilise chaque jour au travail.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bloc cadre" id="aide">
+  <h2>Ce que je peux faire pour vous</h2>
+  <div class="aide3">
+    <div><h3>Modéliser vos données</h3><p>Modèles en étoile, SSAS Tabular, migration vers Databricks.</p><a href="#pipeline">Voir la migration</a></div>
+    <div><h3>Les rendre lisibles</h3><p>Dashboards Power BI, mesures DAX, publication sur Power BI Service.</p><a href="#demo">Essayer un dashboard</a></div>
+    <div><h3>Vérifier qu’elles sont justes</h3><p>Tests de qualité des vues et contrôles automatisés.</p><a href="#projets">Voir mes projets</a></div>
+    <div><h3>Développer des solutions IA</h3><p>Des outils conçus en intégrant l’IA générative, avec une formation d’ingénieur en Data Science et IA.</p><a href="#projets">Voir un exemple</a></div>
+  </div>
+</section>
+
+<p class="cadre pourqui">Un dashboard à construire, un modèle à revoir, des données à vérifier.</p>
+
+<div class="chiffres cadre">
+  <p><b data-n="10" data-s="+">10+</b>dashboards Power BI développés ou fait évoluer à la Société Générale</p>
+  <p><b data-n="6">6</b>tables de dimensions dans un modèle en étoile construit de zéro</p>
+  <p><b data-n="40" data-s=" %">40 %</b>de temps d’analyse hebdomadaire en moins, pendant mon stage chez DataValue</p>
+</div>
+
+<section class="bloc cadre" id="projets">
+  <h2>Ce que j’ai réalisé</h2>
+
+  <div class="tri" role="group" aria-label="Filtrer les projets par outil"></div>
+<div class="projets">
+<article class="projet"><h3>Migration d’un système d’alerte précoce</h3><p class="ou">Société Générale, alternance</p>
+      <p class="besoin"><b>Le besoin.</b> Faire passer le système d’alerte précoce d’un cube SSAS à Databricks.</p><ul>
+        <li>Participation à la migration d’un cube SSAS vers Databricks.</li>
+        <li>Modélisation en étoile du nouveau dashboard en partant de zéro.</li>
+        <li>Tests des vues Databricks livrées par les data engineers, pour vérifier qu’elles contiennent les données attendues.</li>
+      </ul>
+      <p class="resultat"><b>Le résultat.</b> Un nouveau dashboard sur un modèle en étoile : 1 table de faits, 6 dimensions.</p><ul class="technos"><li>Databricks</li><li>SSAS</li><li>SQL</li></ul>
+    </article>
+
+  <article class="projet"><h3>Reporting du risque de crédit</h3><p class="ou">Société Générale, alternance</p>
+      <p class="besoin"><b>Le besoin.</b> Suivre les expositions en forbearance, les clients en défaut et les statuts Watch List.</p><ul>
+        <li>Plus de 10 dashboards Power BI de plusieurs pages, publiés sur Power BI Service.</li>
+        <li>Évolution des modèles tabulaires SSAS : colonnes calculées, règles de gestion, optimisation DAX.</li>
+        <li>Requêtes SQL pour ajouter au modèle les données absentes des tables sources.</li>
+      </ul>
+      <p class="resultat"><b>Le résultat.</b> Plus de 10 dashboards publiés sur Power BI Service.</p><ul class="technos"><li>Power BI</li><li>DAX</li><li>SSAS Tabular</li><li>SQL</li></ul>
+    </article>
+
+  <article class="projet"><h3>Contrôle qualité automatisé</h3><p class="ou">Société Générale, alternance</p>
+      <p class="besoin"><b>Le besoin.</b> Comparer les indicateurs entre deux trimestres sans relancer les requêtes à la main.</p><ul>
+        <li>Dashboard comparant les indicateurs d’un trimestre à l’autre, recalculé à chaque rafraîchissement.</li>
+        <li>Il remplace un contrôle fait à la main dans Excel.</li>
+      </ul>
+      <p class="resultat"><b>Le résultat.</b> Le contrôle manuel dans Excel est supprimé.</p><ul class="technos"><li>Power BI</li><li>Qualité des données</li></ul>
+    </article>
+
+  <article class="projet"><h3>Outil de suivi budgétaire</h3><p class="ou">Société Générale, alternance</p>
+      <p class="besoin"><b>Le besoin.</b> Rendre un fichier Excel de budget lisible pour le manager, les responsables d’équipe et la direction.</p><ul>
+        <li>Conception, avec mon tuteur, d’un outil web qui transforme un fichier Excel de budget en dashboard par équipe et par entité.</li>
+        <li>Intégration de l’IA générative au développement : rédaction des besoins et des prompts, tests et validation du code produit.</li>
+      </ul>
+      <p class="resultat"><b>Le résultat.</b> Un dashboard web par équipe et par entité.</p><ul class="technos"><li>HTML / CSS / JavaScript</li><li>IA générative</li></ul>
+    </article>
+
+  <article class="projet"><h3>Analyse commerciale automatisée</h3><p class="ou">DataValue Consulting, stage à Casablanca, 2024</p>
+      <p class="besoin"><b>Le besoin.</b> Suivre les indicateurs définis avec l’équipe commerciale.</p><ul>
+        <li>Définition des indicateurs avec l’équipe commerciale.</li>
+        <li>Pipeline Python de mise à jour des données et dashboard Power BI : 40 % de temps d’analyse en moins chaque semaine.</li>
+      </ul>
+      <p class="resultat"><b>Le résultat.</b> 40 % de temps d’analyse en moins chaque semaine.</p><ul class="technos"><li>Python</li><li>Pandas</li><li>SQL Server</li><li>Power BI</li></ul>
+    </article>
+</div>
+</section>
+
+<section class="bloc cadre" id="pipeline">
+  <h2>D’un cube SSAS à Databricks</h2>
+  <p class="legende">La migration sur laquelle je travaille, étape par étape. Clique sur une étape.</p>
+  <ol class="flux">
+    <li><button type="button" aria-pressed="true"><b>Cube SSAS</b><span>Le point de départ</span></button></li>
+    <li><button type="button" aria-pressed="false"><b>Vues Databricks</b><span>Par les data engineers</span></button></li>
+    <li class="moi"><button type="button" aria-pressed="false"><b>Tests qualité</b><span>Mon travail</span></button></li>
+    <li class="moi"><button type="button" aria-pressed="false"><b>Modèle en étoile</b><span>Mon travail</span></button></li>
+    <li><button type="button" aria-pressed="false"><b>Nouveau dashboard</b><span>Le résultat</span></button></li>
+  </ol>
+  <p id="etape" class="encart" aria-live="polite"></p>
+</section>
+
+<section class="bloc cadre" id="demo">
+  <h2>Essaie un dashboard</h2>
+  <p class="legende">Une boutique en ligne imaginaire : toutes les données sont fictives. Filtre, et regarde la requête SQL qui correspond.</p>
+  <div class="filtres">
+    <label>Année <select id="f-an"><option>2026</option><option>2025</option></select></label>
+    <label>Région <select id="f-reg"><option value="">Toutes</option><option>Nord</option><option>Île-de-France</option><option>Sud</option></select></label>
+  </div>
+  <div class="kpis">
+    <p>Chiffre d’affaires<b id="k-ca"></b></p><p>Commandes<b id="k-nb"></b></p><p>Panier moyen<b id="k-panier"></b></p>
+  </div>
+  <div class="graphes">
+    <figure><figcaption>Chiffre d’affaires par mois</figcaption><div id="g-mois" class="colonnes"></div></figure>
+    <figure><figcaption>Chiffre d’affaires par catégorie</figcaption><div id="g-cat" class="barres"></div></figure>
+  </div>
+  <p id="bulle" class="legende" aria-live="polite">Survole ou touche une barre pour voir sa valeur.</p>
+  <details class="encart"><summary>Voir la requête SQL</summary><pre id="sql"></pre></details>
+</section>
+
+<section class="bloc cadre" id="outils">
+  <h2>Mes outils</h2>
+  <p class="legende">Fais tourner la sphère avec la souris. Les outils en pointillés sont des notions.</p>
+  <ul id="sphere"></ul>
+</section>
+
+<section class="bloc cadre" id="parcours">
+  <div class="duo">
+    <div>
+      <h2>Parcours</h2>
+      <dl>
+        <dt>2025 à 2027 : Société Générale, Puteaux</dt><dd>Développeur BI / Data en alternance, équipe Risque de crédit, Agile SAFe.</dd>
+        <dt>2024 : DataValue Consulting, Casablanca</dt><dd>Stage de Data Analyst.</dd>
+        <dt>2022 à 2027 : EILCO, Calais</dt><dd>Diplôme d’ingénieur en informatique, spécialité Data Science et IA.</dd>
+      </dl>
+    </div>
+    <div>
+      <h2>Langues</h2>
+      <dl>
+        <dt>Au quotidien</dt><dd>Français C1, anglais C1 (utilisé chaque jour), espagnol A1. TOEIC 875/990 (2025)</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="bloc cadre" id="hors">
+  <h2>En dehors de la data</h2>
+  <p class="legende">Ce qui m’occupe quand je ne suis pas devant un écran.</p>
+  <ul class="hors">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6M6.5 6.5v11M17.5 6.5v11M21 9v6M6.5 12h11"/></svg>Musculation</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17" cy="6" r="2"/><path d="M4 12.5l5.5-3 3.5 2.5 3-2.5M2 17c2 0 2-1.5 4-1.5S8 17 10 17s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 21c2 0 2-1.5 4-1.5S8 21 10 21s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/></svg>Natation</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.5 3.2 3.5 14.8 0 18M12 3c-3.5 3.2-3.5 14.8 0 18"/></svg>Voyage</li>
+  </ul>
+</section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="cadre">
+    <h2>Un projet data ? Parlons-en</h2>
+    <p>Basé à Paris. Écris-moi par e-mail ou retrouve-moi sur LinkedIn et GitHub.</p>
+    <div class="actions">
+      <a class="bouton plein" href="mailto:mr.wissamkamrach@gmail.com">mr.wissamkamrach@gmail.com</a>
+      <a class="bouton" href="https://www.linkedin.com/in/wissam-kamrach-1169b8354" rel="noopener">LinkedIn</a>
+      <a class="bouton" href="https://github.com/Wissamkam" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const textes=[
+ "Pour le nouveau dashboard d’alerte précoce, j’ai construit le modèle en étoile en partant de zéro : 1 table de faits et 6 tables de dimensions.",
+ "Plus de 10 dashboards sur le risque de crédit : expositions en forbearance, clients en défaut, statuts Watch List. Je travaille aussi sur les mesures DAX pour accélérer l’affichage.",
+ "J’écris les requêtes qui intègrent au modèle les données absentes des tables sources.",
+ "Je teste les vues livrées par les data engineers, et j’ai conçu un dashboard de contrôle qui remplace une vérification manuelle dans Excel.",
+ "Chez DataValue, un pipeline Python et un dashboard Power BI ont réduit de 40 % le temps d’analyse hebdomadaire.",
+ "Feature team Data Analytics en Agile SAFe, entre Paris et Bangalore, avec des dailies en anglais."];
+const boutons=[...document.querySelectorAll(".choix button")];
+let actif=0, surChoix=()=>{};
+function choisir(i){actif=i;boutons.forEach((b,j)=>b.setAttribute("aria-pressed",i===j));document.getElementById("detail").textContent=textes[i];surChoix(i)}
+boutons.forEach((b,i)=>b.addEventListener("click",()=>choisir(i)));
+choisir(0);
+const calme=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!calme&&matchMedia("(hover:hover)").matches)document.querySelectorAll(".projet").forEach(c=>{
+  c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    c.style.setProperty("--ry",(x-.5)*10+"deg");c.style.setProperty("--rx",(.5-y)*10+"deg");
+    c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%")};
+  c.onpointerleave=()=>["--rx","--ry","--mx","--my"].forEach(p=>c.style.removeProperty(p));
+});
+</script>
+<script type="module">
+// Schéma en étoile en 3D. Si Three.js ou WebGL manquent, les boutons et le texte restent utilisables.
+const THREE=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
+await document.fonts.ready;
+const zone=document.getElementById("scene"), calme=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const rendu=new THREE.WebGLRenderer({antialias:true,alpha:true});
+rendu.setPixelRatio(Math.min(devicePixelRatio,2));zone.appendChild(rendu.domElement);
+const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(45,1,.1,100), monde=new THREE.Group();
+scene.add(monde, new THREE.HemisphereLight(0xffffff,0x1a2380,2.2));
+const soleil=new THREE.DirectionalLight(0xffffff,1.6);soleil.position.set(4,6,8);scene.add(soleil);
+
+function etiquette(titre,sous,fondTete){
+  const c=document.createElement("canvas");c.width=512;c.height=300;const g=c.getContext("2d");
+  g.fillStyle="#fff";g.fillRect(0,0,512,300);g.fillStyle=fondTete;g.fillRect(0,0,512,140);
+  g.textAlign="center";g.textBaseline="middle";g.fillStyle="#0a1145";
+  g.font='800 68px "Bricolage Grotesque",sans-serif';g.fillText(titre,256,74,480);
+  g.font='600 54px "Source Sans 3",sans-serif';sous.split("|").forEach((l,k,t)=>g.fillText(l,256,220+(k-(t.length-1)/2)*62,480));
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+function dalle(tex,l,h){
+  const cote=new THREE.MeshStandardMaterial({color:0x7e8cff,metalness:.3,roughness:.35});
+  const face=new THREE.MeshBasicMaterial({map:tex});
+  return new THREE.Mesh(new THREE.BoxGeometry(l,h,.22),[cote,cote,cote,cote,face,face]);
+}
+const centre=dalle(etiquette("Wissam","Data Analyst|Data Eng & AI","#ffd23f"),2.3,1.35);monde.add(centre);
+const anneaux=[0x4ef0d8,0xff7a90].map((couleur,i)=>{
+  const a=new THREE.Mesh(new THREE.TorusGeometry(1.55+i*.3,.012,8,120),new THREE.MeshBasicMaterial({color:i?0x8797e6:0x2743d6}));
+  a.rotation.x=1.2+i*.5;monde.add(a);return a});
+
+const infos=[["Modélisation","Étoile, SSAS"],["Power BI","DAX"],["SQL","SQL Server"],["Qualité","Tests, contrôles"],["Python","Pipelines"],["Équipe","Paris, Bangalore"]];
+const tables=[],liens=[],bille=new THREE.SphereGeometry(.05,10,10);
+infos.forEach(([t,s],i)=>{
+  const a=i/6*Math.PI*2+Math.PI/6, pos=new THREE.Vector3(Math.cos(a)*3.4,Math.sin(a)*2.6,(i%2?1:-1)*.9);
+  const normal=etiquette(t,s,"#dbe1ff"), choisi=etiquette(t,s,"#ffd23f");
+  const m=dalle(normal,1.75,1.03);m.position.copy(pos);m.userData={i,pos,normal,choisi};monde.add(m);tables.push(m);
+  const courbe=new THREE.QuadraticBezierCurve3(pos.clone().setZ(pos.z-.2),pos.clone().multiplyScalar(.5).add(new THREE.Vector3(0,0,-1.2)),new THREE.Vector3(0,0,-.2));
+  const tube=new THREE.Mesh(new THREE.TubeGeometry(courbe,40,.018,6),new THREE.MeshBasicMaterial({color:0x8797e6,transparent:true,opacity:.45}));
+  const billes=Array.from({length:5},()=>{const b=new THREE.Mesh(bille,new THREE.MeshBasicMaterial({color:0x2743d6}));monde.add(b);return b});
+  monde.add(tube);liens.push({courbe,tube,billes});
+});
+// nuage de données en arrière-plan
+const pts=new Float32Array(1800);for(let i=0;i<pts.length;i++)pts[i]=(Math.random()-.5)*26;
+const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.BufferAttribute(pts,3));
+const nuage=new THREE.Points(geo,new THREE.PointsMaterial({color:0x7c8cd8,size:.045,transparent:true,opacity:.7}));scene.add(nuage);
+
+const DV="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/";
+const orbite=["python","pandas","azure","microsoftsqlserver","git","github"].map((n,k)=>{
+  const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d");
+  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true}));sp.visible=false;sp.scale.setScalar(.52);monde.add(sp);
+  const im=new Image();im.crossOrigin="anonymous";
+  im.onload=()=>{g.fillStyle="#fff";g.beginPath();g.arc(64,64,62,0,7);g.fill();g.drawImage(im,26,26,76,76);tex.needsUpdate=true;sp.visible=true};
+  im.src=DV+n+"/"+n+"-original.svg";return sp});
+
+surChoix=i=>{
+  tables.forEach((m,j)=>{const tex=i===j?m.userData.choisi:m.userData.normal;m.material[4].map=tex;m.material[4].needsUpdate=true});
+  liens.forEach((l,j)=>{l.tube.material.color.set(i===j?0xe09b00:0x8797e6);l.tube.material.opacity=i===j?1:.45;
+    l.billes.forEach(b=>b.material.color.set(i===j?0xe09b00:0x2743d6))});
+};
+surChoix(actif);
+
+const souris=new THREE.Vector2(), rayon=new THREE.Raycaster();
+let tourY=0,tourX=0,depart=null,parcouru=0,visible=true;
+function viser(e){const r=zone.getBoundingClientRect();souris.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1)}
+zone.addEventListener("pointerdown",e=>{depart=[e.clientX,e.clientY];parcouru=0;zone.setPointerCapture(e.pointerId)});
+zone.addEventListener("pointermove",e=>{viser(e);if(!depart)return;
+  const dx=e.clientX-depart[0],dy=e.clientY-depart[1];depart=[e.clientX,e.clientY];parcouru+=Math.abs(dx)+Math.abs(dy);
+  tourY=Math.max(-1,Math.min(1,tourY+dx*.006));tourX=Math.max(-.6,Math.min(.6,tourX+dy*.005))});
+zone.addEventListener("pointerup",e=>{depart=null;if(parcouru>8)return;viser(e);rayon.setFromCamera(souris,camera);
+  const t=rayon.intersectObjects(tables)[0];if(t)choisir(t.object.userData.i)});
+zone.addEventListener("pointercancel",()=>depart=null);
+
+function taille(){const l=zone.clientWidth,h=zone.clientHeight;rendu.setSize(l,h);camera.aspect=l/h;
+  camera.position.z=Math.max(10.5,10.2/camera.aspect);camera.updateProjectionMatrix()}
+new ResizeObserver(taille).observe(zone);taille();
+new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(zone);
+
+let t0;
+const pop=(ms,i)=>{if(calme)return 1;const k=Math.max(0,Math.min(1,(ms-t0-i*110)/450));return Math.max(.001,k*(1+.25*Math.sin(k*Math.PI)))};
+rendu.setAnimationLoop(ms=>{
+  if(!visible)return;
+  const t=calme?0:ms/1000;
+  t0??=ms+Number(document.getElementById('ouverture')?.dataset.d||0);
+  const arrivee=calme?1:1-Math.pow(1-Math.max(0,Math.min(1,(ms-t0)/1500)),3);
+  monde.scale.setScalar(.3+.7*arrivee);
+  orbite.forEach((sp,k)=>{const a=t*.35+k/orbite.length*Math.PI*2;sp.position.set(Math.cos(a)*2.05,Math.sin(a)*1.45,Math.sin(a)*1.3)});
+  monde.rotation.y+=((1-arrivee)*4+tourY+Math.sin(t*.25)*.35-monde.rotation.y)*(calme?1:.06);
+  monde.rotation.x+=(tourX+Math.sin(t*.18)*.08-monde.rotation.x)*(calme?1:.06);
+  monde.position.y=.05;
+  centre.rotation.y=Math.sin(t*.6)*.3;
+  anneaux.forEach((a,i)=>a.rotation.z=t*(i?-.4:.5));
+  tables.forEach((m,i)=>{m.position.y=m.userData.pos.y+Math.sin(t+i)*.08;
+    m.rotation.y=-monde.rotation.y*.7;m.scale.setScalar((i===actif?1.18:1)*pop(ms,i+1))});
+  centre.scale.setScalar(pop(ms,0));
+  liens.forEach((l,i)=>l.billes.forEach((b,k)=>l.courbe.getPoint((t*.22+k/5+i*.07)%1,b.position)));
+  nuage.rotation.y=t*.02;
+  rendu.render(scene,camera);
+});
+</script>
+<style>
+.logo{display:inline-block;width:1.15em;height:1.15em;padding:.1em;margin-right:.45em;vertical-align:-.22em;background:#fff;border-radius:.25em;box-sizing:content-box}
+.logo i{display:block;width:100%;height:100%;background:var(--m) center/contain no-repeat}
+.logo img{display:block;width:100%;height:100%}
+</style>
+<script>
+{
+const dv="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/",si="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/";
+const couleur={"Python":"python","Pandas":"pandas","Azure":"azure","SQL Server":"microsoftsqlserver","Git":"git","GitHub":"github","HTML / CSS / JavaScript":"html5"};
+const uni={"Power BI":["powerbi","#c99700"],"Databricks":["databricks","#ff3621"]};
+document.querySelectorAll(".technos li, .ruban span").forEach(e=>{
+  const n=e.textContent, c=couleur[n], u=uni[n];
+  if(!c&&!u)return;
+  const b=document.createElement("span");b.className="logo";b.setAttribute("aria-hidden","true");
+  if(c){const im=new Image();im.alt="";im.src=dv+c+"/"+c+"-original.svg";b.append(im)}
+  else{const i=document.createElement("i"),url="url("+si+u[0]+".svg)";i.style.background=u[1];i.style.mask=url+" center/contain no-repeat";i.style.webkitMask=i.style.mask;b.append(i)}
+  e.prepend(b);
+});
+}
+</script>
+<style>
+.chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;padding-top:6rem}
+.chiffres p{color:var(--doux);max-width:24ch}
+.chiffres b{white-space:nowrap;display:block;font:800 clamp(3.5rem,8vw,6.5rem)/1 var(--titre);color:var(--jaune);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.chiffres p:nth-child(2) b{color:var(--eau)}.chiffres p:nth-child(3) b{color:var(--corail)}
+.legende{color:var(--doux);margin-top:-1.5rem}
+#sphere{list-style:none;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:2rem}
+#sphere li{display:flex;align-items:center;gap:.5rem;white-space:nowrap;border:1px solid var(--trait);background:#1b2670;border-radius:99px;padding:.45rem 1rem;font-weight:600}
+#sphere li.notion{border:1px dashed var(--doux)}
+#sphere img{width:1.4rem;height:1.4rem;background:#fff;border-radius:.3rem;padding:.1rem}
+#sphere.ronde{display:block;position:relative;height:min(560px,90vw);cursor:grab;touch-action:pan-y;user-select:none}
+#sphere.ronde li{position:absolute;left:50%;top:50%;will-change:transform,opacity}
+#parcours dl{border-left:3px solid var(--trait);padding-left:1.75rem}
+#parcours .duo>div:first-child dt{position:relative}
+#parcours .duo>div:first-child dt::before{content:"";position:absolute;left:calc(-1.75rem - 9px);top:.35em;width:15px;height:15px;border-radius:50%;background:var(--jaune)}
+#parcours .duo>div:last-child dl{border:0;padding:0}
+.apparait{opacity:0;translate:0 40px;transition:opacity .7s,translate .7s,transform .2s}
+.apparait.vu{opacity:1;translate:0 0}
+@media (max-width:900px){.chiffres{grid-template-columns:1fr}}
+@media (max-width:600px){#sphere li{font-size:.75rem;padding:.25rem .6rem}#sphere img,#sphere .logo{font-size:.75rem}}
+#sphere .logo{margin:0;font-size:1.15rem}
+</style>
+<script>
+{
+const calme=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const DV="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/";
+// [nom, icône devicon, notion]
+const outils=[["Power BI"],["Databricks"],["SQL"],["Python","python"],["DAX"],["SSAS Tabular"],["Pandas","pandas"],["SQL Server","microsoftsqlserver"],["Azure","azure"],["NumPy","numpy"],["Git","git"],["GitHub","github"],["CI/CD"],["Jira","jira"],["Excel"],["dbt"],["GCP"],["Tableau"],["BigQuery"],["AWS"],["Microsoft Fabric"],["Airflow"],["Snowflake"],["Talend"],["Qlik"],["Spark"],["VBA",null,1]];
+const liste=document.getElementById("sphere");
+const items=outils.map(([nom,ic,notion])=>{
+  const li=document.createElement("li");
+  if(ic){const im=new Image();im.alt="";im.src=DV+ic+"/"+ic+"-original.svg";li.append(im)}
+  const u={"Power BI":["powerbi","#c99700"],"Databricks":["databricks","#ff3621"],"dbt":["dbt","#ff694b"],"GCP":["googlecloud","#4285f4"],"Tableau":["tableau","#e97627"],"BigQuery":["googlebigquery","#669df6"],"AWS":["amazonaws","#ff9900"],"Airflow":["apacheairflow","#017cee"],"Snowflake":["snowflake","#29b5e8"],"Talend":["talend","#ff6d70"],"Qlik":["qlik","#009848"],"Spark":["apachespark","#e25a1c"]}[nom];
+  if(nom==="Microsoft Fabric"){const im=new Image();im.alt="";im.src="https://cdn.jsdelivr.net/npm/@fabric-msft/svg-icons/dist/svg/fabric_48_color.svg";li.append(im)}
+  if(u){const b=document.createElement("span"),i=document.createElement("i");b.className="logo";b.setAttribute("aria-hidden","true");
+    i.style.background=u[1];i.style.mask=i.style.webkitMask="url(https://cdn.jsdelivr.net/npm/simple-icons@11/icons/"+u[0]+".svg) center/contain no-repeat";b.append(i);li.append(b)}
+  li.append(notion?nom+" (notions)":nom);if(notion)li.className="notion";liste.append(li);return li});
+if(!calme){
+  liste.classList.add("ronde");
+  const pts=items.map((_,i)=>{const y=1-2*(i+.5)/items.length,r=Math.sqrt(1-y*y),a=i*2.39996;return[Math.cos(a)*r,y,Math.sin(a)*r]});
+  let ry=0,rx=-.2,vy=.003,prise=null,visible=false;
+  liste.onpointerdown=e=>{prise=[e.clientX,e.clientY];liste.setPointerCapture(e.pointerId)};
+  liste.onpointermove=e=>{if(!prise)return;const dx=e.clientX-prise[0];ry+=dx*.006;rx+=(e.clientY-prise[1])*.004;vy=Math.max(-.02,Math.min(.02,dx*.001))||.003;prise=[e.clientX,e.clientY]};
+  liste.onpointerup=liste.onpointercancel=()=>prise=null;
+  new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(liste);
+  (function tourne(){
+    requestAnimationFrame(tourne);if(!visible)return;
+    if(!prise){ry+=vy;vy+=(.003-vy)*.02}
+    const R=Math.min(liste.clientWidth*.36,330),H=liste.clientHeight*.42;
+    items.forEach((li,i)=>{const[x,y,z]=pts[i];
+      const x1=x*Math.cos(ry)+z*Math.sin(ry),z1=z*Math.cos(ry)-x*Math.sin(ry);
+      const y1=y*Math.cos(rx)-z1*Math.sin(rx),z2=y*Math.sin(rx)+z1*Math.cos(rx);
+      const e=.75+z2*.3;
+      li.style.transform=`translate(-50%,-50%) translate(${x1*R}px,${y1*H}px) scale(${e})`;
+      li.style.opacity=.35+(z2+1)*.325;li.style.zIndex=Math.round((z2+1)*100)});
+  })();
+}
+// apparition des blocs et compteurs
+if(!calme){
+  const voir=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;voir.unobserve(e.target);e.target.classList.add("vu");
+    const b=e.target.querySelector("b[data-n]");if(!b)return;const n=+b.dataset.n,s=b.dataset.s||"",d=performance.now();
+    (function compte(t){const k=Math.max(0,Math.min(1,(t-d)/1100));b.textContent=Math.round(n*k)+s;if(k<1)requestAnimationFrame(compte)})(d)}),{threshold:.15});
+  document.querySelectorAll(".projet,.chiffres p").forEach(e=>{e.classList.add("apparait");voir.observe(e)});
+}
+}
+</script>
+<style>
+.besoin{margin:0 0 .8rem}.resultat{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--trait)}
+.besoin b,.resultat b{color:var(--c)}
+.encart{background:#1b2670;border:1px solid var(--trait);border-radius:14px;padding:1rem 1.25rem}
+.flux{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:1.6rem;margin:2rem 0 1.5rem}
+.flux li{position:relative;display:flex}
+.flux li+li::before{content:"";position:absolute;right:100%;top:50%;width:1.6rem;height:4px;background:repeating-linear-gradient(90deg,var(--eau) 0 6px,transparent 6px 12px);animation:coule .6s linear infinite}
+@keyframes coule{to{background-position:12px 0}}
+.flux button{width:100%;font:inherit;color:var(--texte);text-align:left;background:#ffffff0d;border:2px solid var(--trait);border-radius:14px;padding:1rem;cursor:pointer}
+.flux button b{display:block;font-family:var(--titre);font-size:1.15rem;line-height:1.15}
+.flux button span{font-size:.9rem;color:var(--doux)}
+.flux .moi button{border-color:var(--jaune)}
+.flux button[aria-pressed=true]{background:var(--jaune);border-color:var(--jaune);color:var(--fond2)}
+.flux button[aria-pressed=true] span{color:var(--fond2)}
+.filtres{display:flex;flex-wrap:wrap;gap:1rem;margin:1.5rem 0}
+.filtres select{font:inherit;margin-left:.4rem;padding:.35rem .6rem;border-radius:8px;background:#1b2670;color:var(--texte);border:1px solid var(--trait)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1rem}
+.kpis p,.graphes figure{background:#1b2670;border:1px solid var(--trait);border-radius:14px;padding:1rem 1.25rem;color:var(--doux)}
+.kpis b{display:block;color:var(--texte);font:800 clamp(1.3rem,3.5vw,2.2rem) var(--titre)}
+.graphes{display:grid;grid-template-columns:3fr 2fr;gap:1rem}.graphes figure{min-width:0}
+.colonnes{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;height:220px;margin-top:1rem}
+.colonnes button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;background:none;border:0;color:var(--doux);font:.75rem "Source Sans 3",sans-serif;cursor:pointer}
+.colonnes i{display:block;width:100%;background:var(--jaune);border-radius:4px 4px 0 0;transition:height .4s}
+.barres button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--texte);font:inherit;margin-top:.8rem;cursor:pointer}
+.barres span{display:flex;justify-content:space-between;gap:1rem}
+.barres i{display:block;height:10px;margin-top:.25rem;background:var(--eau);border-radius:0 4px 4px 0;transition:width .4s}
+.colonnes button:hover i,.barres button:hover i{filter:brightness(1.25)}
+#bulle{margin-top:.8rem}
+details.encart{margin-top:1rem}summary{cursor:pointer;font-weight:600}
+pre{overflow-x:auto;margin-top:.8rem;font:.95rem/1.6 ui-monospace,Menlo,monospace;color:var(--eau)}
+@media (max-width:900px){
+  .flux,.graphes{grid-template-columns:1fr}
+  .flux li+li::before{right:auto;left:50%;top:auto;bottom:100%;width:4px;height:1.6rem;background:var(--eau);animation:none}
+  .kpis{grid-template-columns:1fr}
+}
+</style>
+<script>
+{
+const etapes=["L’ancien système d’alerte précoce repose sur un cube SSAS, qu’il faut migrer.",
+"Les data engineers livrent les vues Databricks qui alimentent le nouveau dashboard.",
+"Je vérifie que ces vues contiennent bien les données attendues, avant qu’elles soient utilisées.",
+"Je construis le modèle en étoile du nouveau dashboard en partant de zéro : 1 table de faits et 6 tables de dimensions.",
+"Un nouveau dashboard d’alerte précoce, bâti sur Databricks et sur ce modèle."];
+const bs=[...document.querySelectorAll(".flux button")];
+const voir=i=>{bs.forEach((b,j)=>b.setAttribute("aria-pressed",i===j));document.getElementById("etape").textContent=etapes[i]};
+bs.forEach((b,i)=>b.onclick=()=>voir(i));voir(0);
+
+// Données fictives, générées de façon reproductible
+const regions=["Nord","Île-de-France","Sud"],cats=["Maison","Sport","Livres","Jeux"],mois=["J","F","M","A","M","J","J","A","S","O","N","D"];
+const noms=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+let g=7;const alea=()=>(g=(g*48271)%2147483647)/2147483647;
+const ventes=[];
+for(const an of [2025,2026])for(let m=0;m<12;m++)for(const reg of regions)cats.forEach((cat,c)=>{
+  const nb=Math.round((40+alea()*60)*(m>9?1.5:1)*(an===2026?1.12:1));ventes.push({an,m,reg,cat,nb,ca:nb*Math.round([55,48,18,32][c]*(.85+alea()*.3))})});
+const euro=n=>Math.round(n).toLocaleString("fr-FR")+" €", somme=(l,k)=>l.reduce((a,v)=>a+v[k],0);
+const fan=document.getElementById("f-an"),freg=document.getElementById("f-reg"),bulle=document.getElementById("bulle");
+function barre(parent,texte){const b=document.createElement("button");b.type="button";b.setAttribute("aria-label",texte);b.onpointerenter=b.onfocus=b.onclick=()=>bulle.textContent=texte;parent.append(b);return b}
+function dessine(){
+  const an=+fan.value,reg=freg.value,l=ventes.filter(v=>v.an===an&&(!reg||v.reg===reg));
+  const ca=somme(l,"ca"),nb=somme(l,"nb");
+  document.getElementById("k-ca").textContent=euro(ca);
+  document.getElementById("k-nb").textContent=nb.toLocaleString("fr-FR");
+  document.getElementById("k-panier").textContent=(ca/nb).toLocaleString("fr-FR",{maximumFractionDigits:2,minimumFractionDigits:2})+" €";
+  const pm=mois.map((_,m)=>somme(l.filter(v=>v.m===m),"ca")),max=Math.max(...pm),gm=document.getElementById("g-mois");gm.textContent="";
+  pm.forEach((v,m)=>{const b=barre(gm,noms[m]+" "+an+" : "+euro(v)),i=document.createElement("i");i.style.height=v/max*180+"px";b.append(i,mois[m])});
+  const pc=cats.map(c=>[c,somme(l.filter(v=>v.cat===c),"ca")]).sort((a,b)=>b[1]-a[1]),gc=document.getElementById("g-cat");gc.textContent="";
+  pc.forEach(([c,v])=>{const b=barre(gc,c+" : "+euro(v)),t=document.createElement("span"),i=document.createElement("i");
+    t.append(Object.assign(document.createElement("em"),{textContent:c}),Object.assign(document.createElement("strong"),{textContent:euro(v)}));
+    i.style.width=v/pc[0][1]*100+"%";b.append(t,i)});
+  document.getElementById("sql").textContent=`SELECT d.mois,
+       p.categorie,
+       SUM(f.montant)          AS chiffre_affaires,
+       SUM(f.nb_commandes)     AS commandes
+FROM   fait_ventes f
+JOIN   dim_date    d ON d.id_date    = f.id_date
+JOIN   dim_produit p ON p.id_produit = f.id_produit
+JOIN   dim_region  r ON r.id_region  = f.id_region
+WHERE  d.annee = ${an}${reg?`\n  AND  r.nom   = '${reg.replace("'","''")}'`:""}
+GROUP  BY d.mois, p.categorie
+ORDER  BY d.mois;`;
+}
+fan.onchange=freg.onchange=dessine;dessine();
+}
+</script>
+<style>
+:root{--texte:#14213d;--doux:#4a5578;--eau:#0a7565;--corail:#bd2f4c;--trait:#14213d1f;--nuit:#14213d}
+body{background:#f7f8fd}
+.hero{background:radial-gradient(90% 80% at 72% 40%,#d5dcff 0%,#eef1ff 50%,#f7f8fd 100%)}
+.bouton.plein,.choix button[aria-pressed=true],.flux button[aria-pressed=true],.flux button[aria-pressed=true] span,.ruban{color:var(--nuit)}
+.bouton:hover{border-color:#2743d6}
+a:focus-visible,button:focus-visible{outline-color:#2743d6}
+nav a:hover{color:#2743d6}
+.choix button{background:#fff}.choix button[aria-pressed=true]{background:var(--jaune)}
+#detail{background:#ffffffd9}
+.encart,.kpis p,.graphes figure,.filtres select,#sphere li,.projet,.flux button{background:#fff}
+.flux button[aria-pressed=true]{background:var(--jaune)}
+.projet,.kpis p,.graphes figure{box-shadow:0 14px 34px -22px #2743d666}
+.projet::after{background:radial-gradient(22rem circle at var(--mx,50%) var(--my,-40%),#2743d614,transparent 60%)}
+.projet:nth-child(3n+2){--c:#8a5d00}
+.flux .moi button{border-color:#e0a800}
+.chiffres b{color:#8a5d00}
+.colonnes i{background:#2743d6}.barres i{background:#0e9f89}
+.contact{background:radial-gradient(80% 120% at 50% 110%,#d5dcff,#f7f8fd 70%)}
+</style>
+<style>
+.moi{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.moi .intro{font:600 clamp(1.5rem,3vw,2.2rem)/1.25 var(--titre)}
+.moi div p{color:var(--doux);margin-bottom:1rem}
+#moi{padding-bottom:0}
+nav{flex-wrap:wrap;row-gap:.25rem}nav a{white-space:nowrap}
+@media (max-width:900px){.moi{grid-template-columns:1fr;gap:1.5rem}}
+</style>
+<style>
+.aide3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+.aide3>div{border-top:4px solid var(--jaune);padding-top:1rem}
+.aide3>div:nth-child(2){border-color:#2743d6}.aide3>div:nth-child(3){border-color:#0e9f89}
+.aide3 p{color:var(--doux);margin:.6rem 0}.aide3 a{color:#2743d6;font-weight:600}
+#aide{padding-bottom:0}
+.tri{display:flex;flex-wrap:wrap;gap:.5rem;margin:-1rem 0 1.75rem}
+.tri button{font:600 1rem "Source Sans 3",sans-serif;color:var(--texte);background:#fff;border:1px solid var(--trait);border-radius:99px;padding:.4rem 1rem;cursor:pointer}
+.tri button[aria-pressed=true]{background:#14213d;border-color:#14213d;color:#fff}
+.projet[hidden]{display:none}
+@media (max-width:900px){.aide3{grid-template-columns:1fr}}
+</style>
+<script>
+{
+const tri=document.querySelector(".tri"),cartes=[...document.querySelectorAll(".projet")];
+["Tous","SQL","Power BI","Databricks","Python","JavaScript"].forEach((nom,i)=>{
+  const b=document.createElement("button");b.type="button";b.textContent=nom;b.setAttribute("aria-pressed",!i);tri.append(b);
+  b.onclick=()=>{[...tri.children].forEach(x=>x.setAttribute("aria-pressed",x===b));
+    cartes.forEach(c=>{c.hidden=!!i&&![...c.querySelectorAll(".technos li")].some(l=>l.textContent.includes(nom));c.classList.add("vu")})};
+});
+}
+</script>
+<style>.pourqui{margin-top:1.75rem;color:var(--doux);font-size:1.2rem}</style>
+<style>
+@media (max-width:600px){.texte{padding-top:9.5rem}}
+.texte .portrait{width:132px;height:132px;border-radius:50%;border:5px solid var(--jaune);box-shadow:10px 12px 0 -2px #2743d6;margin-bottom:2rem}
+@media (min-width:901px) and (max-height:860px){.texte{padding-block:4.5rem 3rem}.texte .portrait{width:104px;height:104px;margin-bottom:1.25rem}.texte h1{font-size:clamp(2.6rem,5vw,4.2rem)}}
+</style>
+<style>.marque{display:flex;align-items:center;gap:.6rem}.marque img{display:block}</style>
+<style>
+:root{--eau:#2743d6;--corail:#2743d6}
+.projet,.projet:nth-child(n){--c:#2743d6}
+.projet h3{color:var(--texte)}
+.projet::before{content:"";position:absolute;left:1.75rem;top:0;width:3rem;height:5px;background:var(--jaune);border-radius:0 0 5px 5px}
+.chiffres b,.chiffres p:nth-child(n) b{color:#2743d6}
+.aide3>div,.aide3>div:nth-child(n){border-color:#2743d6}
+.barres i{background:#8797e6}
+pre{color:#2743d6}
+dl dt{color:var(--texte)}
+section.bloc{padding-block:5rem}
+#aide,#moi{padding-bottom:5rem}
+#projets,#demo,#parcours{background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
+#projets .projet,#demo .kpis p,#demo figure,#demo .filtres select,#demo .encart{background:#f7f8fd}
+.chiffres{padding-block:0 5rem}
+#moi{padding-top:6rem}
+</style>
+<style>.aide3{grid-template-columns:repeat(4,1fr)}@media (max-width:1100px){.aide3{grid-template-columns:1fr 1fr}}@media (max-width:600px){.aide3{grid-template-columns:1fr}}</style>
+<style>
+#ouverture{position:fixed;inset:0;z-index:20;display:grid;place-items:center;pointer-events:none}
+#ouverture i{position:absolute;inset:0;background:#f4f6ff}
+[data-theme=dark] #ouverture i{background:#0a1145}
+#ouverture img{position:relative;width:min(36vw,200px);height:min(36vw,200px);border-radius:50%;max-width:none}
+#ouverture .o-photo{object-fit:cover;border:5px solid #ffd23f;box-sizing:border-box}
+[data-theme=dark] #ouverture .o-logo{box-shadow:0 0 0 2px #ffffff55}
+.o-modele{--r:min(36vw,190px);position:relative;width:0;height:0}
+.o-modele svg{position:absolute;width:calc(var(--r)*2.66);height:calc(var(--r)*2.66);left:calc(var(--r)*-1.33);top:calc(var(--r)*-1.33);overflow:visible;stroke:#2b3fd1;stroke-width:2;fill:none}
+[data-theme=dark] .o-modele svg{stroke:#8fa0ff}
+.o-modele path{stroke-dasharray:1;stroke-dashoffset:1;animation:trace .5s .5s ease forwards}
+.o-modele b{position:absolute;left:calc(var(--x)*var(--r));top:calc(var(--y)*var(--r));translate:-50% -50%;background:#fff;color:#14213d;border-top:8px solid #ffd23f;border-radius:6px;padding:.4rem .7rem;white-space:nowrap;box-shadow:0 8px 20px #14213d2e;font-size:clamp(.75rem,2.6vw,1rem);animation:entre .45s calc(.8s + var(--n)*.18s) cubic-bezier(.2,1.5,.4,1) both}
+#ouverture .o-modele img{position:absolute;width:calc(var(--r)*.9);height:calc(var(--r)*.9);left:calc(var(--r)*-.45);top:calc(var(--r)*-.45);animation:entre .5s cubic-bezier(.2,1.4,.4,1) both}
+#ouverture .o-modele .o-logo{width:calc(var(--r)*.36);height:calc(var(--r)*.36);left:calc(var(--r)*.14);top:calc(var(--r)*.14);animation-delay:.3s}
+@keyframes entre{from{opacity:0;transform:scale(.4)}}
+nav{align-items:center}
+#theme,.langue{font:600 .95rem "Source Sans 3",sans-serif;border:1px solid var(--trait);border-radius:99px;padding:.2rem .8rem;background:transparent;color:var(--texte);cursor:pointer;text-decoration:none}
+html[data-theme=dark]{--texte:#eef1ff;--doux:#b4bcf0;--eau:#8fa0ff;--corail:#8fa0ff;--trait:#ffffff24}
+[data-theme=dark] body{background:#0a1145}
+[data-theme=dark] .hero{background:radial-gradient(90% 80% at 72% 40%,#2b3fd1 0%,#101a5c 45%,#0a1145 100%)}
+[data-theme=dark] .contact{background:radial-gradient(80% 120% at 50% 110%,#2b3fd1,#0a1145 70%)}
+[data-theme=dark] :is(#projets,#demo,#parcours){background:#101a5c;box-shadow:0 0 0 100vmax #101a5c}
+[data-theme=dark] :is(.choix button,.tri button,.flux button,#sphere li,.encart,#detail){background:#1b2670}
+[data-theme=dark] :is(#projets .projet,#demo .kpis p,#demo figure,#demo .filtres select,#demo .encart){background:#1b2670}
+[data-theme=dark] :is(.choix button,.flux button)[aria-pressed=true]{background:var(--jaune)!important}
+[data-theme=dark] .tri button[aria-pressed=true]{background:#fff;border-color:#fff;color:#14213d}
+[data-theme=dark] :is(.chiffres b,.chiffres p:nth-child(n) b){color:#ffd23f}
+[data-theme=dark] :is(.aide3 a,pre,nav a:hover){color:#a9b6ff}
+[data-theme=dark] .colonnes i{background:#ffd23f}
+</style>
+<script>
+{
+const b=document.getElementById("theme"),h=document.documentElement;
+const maj=()=>{const d=h.dataset.theme==="dark";b.setAttribute("aria-pressed",d);b.textContent=d?"Clair":"Sombre"};
+b.onclick=()=>{if(h.dataset.theme)delete h.dataset.theme;else h.dataset.theme="dark";localStorage.setItem("theme",h.dataset.theme||"light");maj()};
+maj();
+const o=document.getElementById("ouverture");
+if(o){
+  scrollTo(0,0);
+  const paires=[[o.querySelector(".o-photo"),document.querySelector("img.portrait")],[o.querySelector(".o-logo"),document.querySelector('header img[src="logo.svg"]')]];
+  paires.forEach(([,c])=>c.style.visibility="hidden");
+  const fin=()=>{paires.forEach(([,c])=>c.style.visibility="");o.remove()};
+  const depart=2700;
+  setTimeout(()=>{
+    const vols=paires.map(([d,c])=>{
+      d.getAnimations().forEach(a=>a.finish());
+      const a=d.getBoundingClientRect(),b=c.getBoundingClientRect();
+      d.style.animation="none";
+      return d.animate({transform:["none",`translate(${b.x+b.width/2-a.x-a.width/2}px,${b.y+b.height/2-a.y-a.height/2}px) scale(${b.width/a.width})`]},{duration:850,easing:"cubic-bezier(.7,0,.2,1)",fill:"forwards"});
+    });
+    o.querySelector("i").animate({opacity:[1,0]},{duration:700,delay:150,fill:"forwards"});
+    {
+      const z=document.querySelector("canvas")?.getBoundingClientRect(),m=o.querySelector(".o-modele").getBoundingClientRect();
+      const dx=z?z.x+z.width/2-m.x:0,dy=z?z.y+z.height/2-m.y:innerHeight/2;
+      o.querySelectorAll("b").forEach(t=>{t.getAnimations().forEach(a=>a.finish());t.style.animation="none";const r=t.getBoundingClientRect();
+        t.animate({transform:["none",`translate(${dx-(r.x+r.width/2-m.x)*.6}px,${dy-(r.y+r.height/2-m.y)*.6}px) scale(.5)`],opacity:[1,0]},{duration:800,easing:"cubic-bezier(.6,0,.3,1)",fill:"forwards"})});
+      o.querySelector("svg").animate({opacity:[1,0]},{duration:250,fill:"forwards"});
+    }
+    Promise.all(vols.map(x=>x.finished)).then(fin,fin);
+  },depart);
+  setTimeout(fin,depart+2500);
+}
+}
+</script>
+<style>.hors{list-style:none;display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.8rem}.hors li{display:flex;align-items:center;gap:.8rem;font:700 1.25rem var(--titre);border:1px solid var(--trait);border-radius:1rem;padding:1rem 1.5rem;background:transparent}.hors svg{width:2rem;height:2rem;fill:none;stroke:var(--corail,#2b3fd1);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}@media (max-width:600px){.hors li{flex:1 1 100%}}</style>
+</body>
+</html>
